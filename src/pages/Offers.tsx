@@ -244,13 +244,17 @@ const Offers = () => {
                 Отправить запрос
               </Button>
               <Button
-                asChild
+                onClick={() => {
+                  navigate('/');
+                  setTimeout(() => {
+                    const element = document.getElementById('contacts');
+                    element?.scrollIntoView({ behavior: 'smooth' });
+                  }, 100);
+                }}
                 className="bg-white border-2 border-[#FF8C00] text-[#FF8C00] hover:bg-[#FF8C00] hover:text-white px-8 py-6 text-lg rounded-full font-semibold"
               >
-                <a href="/#contacts">
-                  <Icon name="Phone" size={20} className="mr-2" />
-                  Связаться с нами
-                </a>
+                <Icon name="Phone" size={20} className="mr-2" />
+                Связаться с нами
               </Button>
             </div>
           </Card>

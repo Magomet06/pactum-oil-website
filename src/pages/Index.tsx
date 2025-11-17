@@ -320,7 +320,7 @@ const Index = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
               <div className="scroll-animate opacity-0">
                 <img 
-                  src="https://cdn.poehali.dev/files/6e3f99d7-b5f1-4e5e-b3e1-7cd763189be7.jpg" 
+                  src="https://cdn.poehali.dev/files/0d66a40f-65b7-46c5-9a29-21648591ecb8.jpg" 
                   alt="Нальгиев Магомет Асхабович" 
                   className="w-full rounded-lg border-2 border-[#FF8C00] mb-4"
                 />
