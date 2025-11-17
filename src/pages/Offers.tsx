@@ -170,13 +170,13 @@ const Offers = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {filteredOffers.map((offer) => (
             <Card 
               key={offer.id}
-              className="bg-white border-2 border-gray-200 hover:border-[#FF8C00] transition-all duration-300 overflow-hidden hover:shadow-xl flex flex-col"
+              className="bg-white border-2 border-gray-200 hover:border-[#FF8C00] transition-all duration-300 overflow-hidden hover:shadow-xl flex flex-col h-full"
             >
-              <div className="bg-gradient-to-r from-[#FF8C00] to-[#FFA500] p-6">
+              <div className="bg-gradient-to-r from-[#FF8C00] to-[#FFA500] p-6 h-32 flex flex-col justify-center">
                 <h3 className="text-2xl font-bold text-white mb-2">{offer.title}</h3>
                 <p className="text-white/90">{offer.description}</p>
               </div>
