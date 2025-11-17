@@ -119,7 +119,7 @@ const Index = () => {
   const navItems = [
     { id: 'about', label: 'О КОМПАНИИ' },
     { id: 'activity', label: 'ДЕЯТЕЛЬНОСТЬ' },
-    { id: 'products', label: 'ПРОДУКТЫ' },
+    { id: 'products', label: 'ПРОДУКТЫ', isLink: true, path: '/offers' },
     { id: 'career', label: 'КАРЬЕРА' },
     { id: 'contacts', label: 'КОНТАКТЫ' },
   ];
@@ -212,13 +212,23 @@ const Index = () => {
             
             <div className="hidden lg:flex items-center gap-8">
               {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="text-white hover:text-[#FF8C00] transition-colors duration-300 font-semibold text-sm tracking-wide"
-                >
-                  {item.label}
-                </button>
+                item.isLink ? (
+                  <button
+                    key={item.id}
+                    onClick={() => navigate(item.path!)}
+                    className="text-white hover:text-[#FF8C00] transition-colors duration-300 font-semibold text-sm tracking-wide"
+                  >
+                    {item.label}
+                  </button>
+                ) : (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className="text-white hover:text-[#FF8C00] transition-colors duration-300 font-semibold text-sm tracking-wide"
+                  >
+                    {item.label}
+                  </button>
+                )
               ))}
             </div>
 
@@ -231,13 +241,23 @@ const Index = () => {
               <SheetContent side="right" className="bg-[#0A0A0A] border-l-2 border-[#FF8C00] w-[280px]">
                 <div className="flex flex-col gap-6 mt-8">
                   {navItems.map((item) => (
-                    <button
-                      key={item.id}
-                      onClick={() => scrollToSection(item.id)}
-                      className="text-white hover:text-[#FF8C00] transition-colors duration-300 font-semibold text-lg tracking-wide text-left py-3 border-b border-[#FF8C00]/20"
-                    >
-                      {item.label}
-                    </button>
+                    item.isLink ? (
+                      <button
+                        key={item.id}
+                        onClick={() => { navigate(item.path!); setMobileMenuOpen(false); }}
+                        className="text-white hover:text-[#FF8C00] transition-colors duration-300 font-semibold text-lg tracking-wide text-left py-3 border-b border-[#FF8C00]/20"
+                      >
+                        {item.label}
+                      </button>
+                    ) : (
+                      <button
+                        key={item.id}
+                        onClick={() => scrollToSection(item.id)}
+                        className="text-white hover:text-[#FF8C00] transition-colors duration-300 font-semibold text-lg tracking-wide text-left py-3 border-b border-[#FF8C00]/20"
+                      >
+                        {item.label}
+                      </button>
+                    )
                   ))}
                 </div>
               </SheetContent>
